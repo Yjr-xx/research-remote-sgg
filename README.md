@@ -24,6 +24,8 @@
 | **W2** | PyTorch 训练循环 | 手写 CIFAR-10 分类脚本，不依赖训练框架：8000 张 / 3 轮 / 全 CPU，用时 15.1 秒，验证准确率 **53.10%**（随机基线 10%）；权重保存后重载复测结果与最后一轮一致 |
 | **W3** | CNN 与目标检测 | YOLO 推理跑通（`bus.jpg` 1080×810 检出 6 个目标）；读完 TorchVision 的 Faster R-CNN 微调流程；产出对比笔记：单阶段 vs 两阶段六项差异、Faster R-CNN 五步、IoU/NMS/anchor/mAP 四个概念、失败案例三条、遥感 OBB 差异；论文表由 4 篇补至 **6 篇** |
 | **W3** | STAR 精读 | 读完全文五个部分：数据集构建（219,120 张图 / 48 类目标 / 58 类关系）、评价指标（MR@K / mMR@K / HMR@K，K 取 1500/2000）、CAC 三级级联、消融实验、局限；论文阅读表第 3 条由「摘要」升级为「**精读**」 |
+| **W4** | Transformer 与 self-attention | 手写 self-attention（纯 numpy，约 190 行，含数值稳定 softmax、缩放点积注意力、单头与多头、正弦位置编码、causal mask 及断言校验）；实测 $B{=}2$、$T{=}5$、$d_{model}{=}16$、$h{=}4$ 时权重每行和为 1、causal mask 下上三角权重为 0；产出 Transformer block 数据流图，逐层标注张量形状并说明各组件的设计理由 |
+| **W4** | IMP 引言 | 读 IMP（CVPR 2017）引言：SGG 输出三元组 `&lt;subject, predicate, object&gt;`，同一对目标可对应不同关系（`man feeding horse` vs `man standing by horse`），场景图由 RNN 迭代传递消息；对照 STAR 说明大幅面影像为什么必须先做配对剪枝 |
 
 ## 论文阅读表
 
