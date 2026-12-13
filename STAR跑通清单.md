@@ -1,7 +1,7 @@
 # STAR 跑通清单：在 L20 上从零到第一组指标，缺哪几样
 
 > 依据：官方仓库 `Zhuzi24/SGG-ToolKit` 的 README / INSTALL.md / DATASET.md / SGG_ToolKit_environment.yml（原文已存 `D:\邵攀\遥感AI入门\W6-20261213\02-star\`），以及 STAR 论文（TPAMI 2025, arXiv 2406.09410）。
-> 抓取说明：GitHub 直连超时，README 与配置文件经镜像取得；**L20 上尚未实际安装**，标「待实测」的条目以那天在服务器上的输出为准。
+> 抓取说明：GitHub 直连超时，README 与配置文件经镜像取得；**L20 上尚未实际安装**，标「待核对」的条目以那天在服务器上的输出为准。
 
 ---
 
@@ -103,4 +103,4 @@ python3 tools/relation_train_net.py \
 - L20 上**没有实际安装**：本清单是"照文档整理"的版本，`待核对` 项以服务器输出为准。
 - **本周的交付边界**：只交这份清单。装环境、拷数据、跑第一张图都属于下周（W7），本周不动服务器。
 - `SGG-ToolKit` 代码未 clone 到本地（本机无 GPU，clone 下来也跑不了训练）。
-- 组内那份 benchmark 的四个容量数字仍待实测回填。
+- 组内那份 benchmark 的四个容量数字，在下周拷数据前用 `ls` / `du -sh` 核对后回填。
