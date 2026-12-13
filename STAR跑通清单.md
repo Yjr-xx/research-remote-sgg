@@ -1,6 +1,6 @@
 # STAR 跑通清单：在 L20 上从零到第一组指标，缺哪几样
 
-> 依据：官方仓库 `Zhuzi24/SGG-ToolKit` 的 README / INSTALL.md / DATASET.md / SGG_ToolKit_environment.yml（原文已存 `D:\邵攀\遥感AI入门\W6-20261213\02-star\`），以及 STAR 论文（TPAMI 2025, arXiv 2406.09410）。
+> 依据：官方仓库 `Zhuzi24/SGG-ToolKit` 的 README / INSTALL.md / DATASET.md / SGG_ToolKit_environment.yml（原文已存档在本地 W6 目录 `02-star\`），以及 STAR 论文（TPAMI 2025, arXiv 2406.09410）。
 > 抓取说明：GitHub 直连超时，README 与配置文件经镜像取得；**L20 上尚未实际安装**，标「待核对」的条目以那天在服务器上的输出为准。
 
 ---
