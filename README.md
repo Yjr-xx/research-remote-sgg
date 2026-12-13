@@ -28,6 +28,7 @@
 | **W4** | IMP 引言 | 读 IMP（CVPR 2017）引言：SGG 输出三元组 `&lt;subject, predicate, object&gt;`，同一对目标可对应不同关系（`man feeding horse` vs `man standing by horse`），场景图由 RNN 迭代传递消息；对照 STAR 说明大幅面影像为什么必须先做配对剪枝 |
 | **W5** | CS231n assignment 1 | 手写 kNN / SVM / Softmax / 两层神经网络四个分类器（纯 numpy）：kNN 三种距离实现（向量化快约 25 倍）、SVM 与 Softmax 的 naive 版与向量化版梯度校验到浮点精度、两层网络训练 120 轮达到 36.6\%（线性 SVM 36.5\%）；记录了从 8.2\% 到 36.6\% 的完整调参曲线 |
 | **W5** | DOTA 数据集 | 读原论文（CVPR 2018）：2{,}806 图 / 15 类 / 188{,}282 实例 / 8 自由度四边形标注 / 单图约 4000×4000；写清旋转框的必要性以及与 STAR 在任务层级上的差别；论文表补至 8 篇 |
+| **W6** | STAR 跑通清单 | 读官方仓库四份文档（README / INSTALL / DATASET / 环境文件），整理「跑通它需要什么」：Python 3.8.20 + torch 1.7.1+cu110 + mmcv 1.6.0/mmcv-full 1.7.1/mmdet 2.26.0、mmrotate 源码装、cocoapi 与 apex 需编译；数据 1,273 张、标注 h5 + dicts json、权重与 Glove 在 HuggingFace；列出官方自己承认的三个坑（见 `STAR跑通清单.md`） |
 
 ## 论文阅读表
 
@@ -48,6 +49,7 @@
 
 ```
 论文阅读表.md        20 篇论文阅读表（当前 6/20）
+STAR跑通清单.md      W6 产出：官方四份文档整理出的环境/数据/权重/评测入口清单
 L20环境/
   环境快照-20261109.txt    显卡 / torch / CUDA / 磁盘实测记录
   05-tmux断线重连-实测.txt  三条独立 SSH 连接的断线验证
