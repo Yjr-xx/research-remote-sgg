@@ -82,7 +82,7 @@ python3 tools/relation_train_net.py \
 | GPU（2×L20 48GB） | 已具备 | W3 实测 `device_count=3`、驱动 595.91.07 |
 | `/home/yjr` 空间 | 需确认 | 上期实测 `/home` 剩 2.8 T，装 5–10 G 环境够 |
 | `/data2/yjr` | 已具备 | 5.5 T 几乎全空 |
-| 组内 STAR 整包（`/data/hsf/data/benchmark`、`/data/cyh/benchmark`） | **待实测** | 目录与容量需在 L20 上 `ls` + `du -sh` 留证，见 `遥感AI入门\W5-20261130\00-STAR数据核对-待跑.md` |
+| 组内 STAR 整包（`/data/hsf/data/benchmark`、`/data/cyh/benchmark`） | **待核对（下周拷贝时做）** | 本周只出清单、未登录服务器；下周 `cp -r` 前先用 `ls` + `du -sh` 核对内容与体积，命令见 `遥感AI入门\W5-20261130\00-STAR数据核对-待跑.md` |
 | conda 环境（py3.8 + torch1.7.1+cu110） | 需安装 | 约 5–10 G |
 | mmcv-full / mmdet / mmrotate 编译 | 需安装 | 需要 gcc 与 CUDA 头文件；缺什么向学长申请 |
 | cocoapi / apex 编译 | 需安装 | apex 要改 setup.py |
@@ -100,6 +100,7 @@ python3 tools/relation_train_net.py \
 
 ## 七、没做和没验的
 
-- L20 上**没有实际安装**：本清单是"照文档整理"的版本，`待实测` 项以服务器输出为准。
+- L20 上**没有实际安装**：本清单是"照文档整理"的版本，`待核对` 项以服务器输出为准。
+- **本周的交付边界**：只交这份清单。装环境、拷数据、跑第一张图都属于下周（W7），本周不动服务器。
 - `SGG-ToolKit` 代码未 clone 到本地（本机无 GPU，clone 下来也跑不了训练）。
 - 组内那份 benchmark 的四个容量数字仍待实测回填。
