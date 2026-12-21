@@ -82,7 +82,7 @@ python3 tools/relation_train_net.py \
 | GPU（2×L20 48GB） | 已具备 | W3 实测 `device_count=3`、驱动 595.91.07 |
 | `/home/yjr` 空间 | 需确认 | 上期实测 `/home` 剩 2.8 T，装 5–10 G 环境够 |
 | `/data2/yjr` | 已具备 | 5.5 T 几乎全空 |
-| 组内 STAR 整包（`/data/hsf/data/benchmark`、`/data/cyh/benchmark`） | **待核对（下周拷贝时做）** | 本周只出清单、未登录服务器；下周 `cp -r` 前先用 `ls` + `du -sh` 核对内容与体积，命令见 `遥感AI入门\W5-20261130\00-STAR数据核对-待跑.md` |
+| 组内 STAR 整包（`/data/hsf/data/benchmark`、`/data/cyh/benchmark`） | **已实测（2026-12-21）** | 两份各 **142 GB**；其中 `STAR_img` **120 GB / 1,273 张**、三份权重 4.0 + 4.7 + 4.7 = **13.4 GB**、glove 4.8 GB、标注与属性 JSON 65–297 MB。已 rsync 到 `/data2/yjr/STAR_SGG` |
 | conda 环境（py3.8 + torch1.7.1+cu110） | 需安装 | 约 5–10 G |
 | mmcv-full / mmdet / mmrotate 编译 | 需安装 | 需要 gcc 与 CUDA 头文件；缺什么向学长申请 |
 | cocoapi / apex 编译 | 需安装 | apex 要改 setup.py |
