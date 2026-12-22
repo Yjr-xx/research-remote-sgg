@@ -82,7 +82,7 @@ python3 tools/relation_train_net.py \
 | GPU（2×L20 48GB） | 已具备 | W3 实测 `device_count=3`、驱动 595.91.07 |
 | `/home/yjr` 空间 | 需确认 | 上期实测 `/home` 剩 2.8 T，装 5–10 G 环境够 |
 | `/data2/yjr` | 已具备 | 5.5 T 几乎全空 |
-| 组内 STAR 整包（`/data/hsf/data/benchmark`、`/data/cyh/benchmark`） | **已实测（2026-12-21）** | 两份各 **142 GB**；其中 `STAR_img` **120 GB / 1,273 张**、三份权重 4.0 + 4.7 + 4.7 = **13.4 GB**、glove 4.8 GB、标注与属性 JSON 65–297 MB。已 rsync 到 `/data2/yjr/STAR_SGG` |
+| 组内 STAR 整包（`/data/hsf/data/benchmark`、`/data/cyh/benchmark`） | **已实测（2026-12-21）** | 两份各 **142 GB**；其中 `STAR_img` **120 GB / 1,273 张**、三份权重 4.0 + 4.7 + 4.7 = **13.4 GB**、glove 4.8 GB、标注与属性 JSON 65–297 MB。**2026-12-22 改软链**：`/data2/yjr/STAR_SGG -> /data/hsf/data/benchmark`（只读、不改源数据），自己拷的 142 GB 已删（老师：已有的不用拷贝，太占地方） |
 | conda 环境（py3.8 + torch1.7.1+cu110） | 需安装 | 约 5–10 G |
 | mmcv-full / mmdet / mmrotate 编译 | 需安装 | 需要 gcc 与 CUDA 头文件；缺什么向学长申请 |
 | cocoapi / apex 编译 | 需安装 | apex 要改 setup.py |
@@ -98,9 +98,20 @@ python3 tools/relation_train_net.py \
 
 ---
 
-## 七、没做和没验的
+## 七、2026-12-22 更新：已跑通 + 改软链
 
-- L20 上**没有实际安装**：本清单是"照文档整理"的版本，`待核对` 项以服务器输出为准。
-- **本周的交付边界**：只交这份清单。装环境、拷数据、跑第一张图都属于下周（W7），本周不动服务器。
-- `SGG-ToolKit` 代码未 clone 到本地（本机无 GPU，clone 下来也跑不了训练）。
-- 组内那份 benchmark 的四个容量数字，在下周拷数据前用 `ls` / `du -sh` 核对后回填。
+- W7 已在 L20 上装好环境并跑完 `Only_test`：264 张测试图，4 分 19 秒（0.81 s/img）。
+- **数据集改为软链接（老师 12-22 反馈）**：`/data2/yjr/STAR_SGG -> /data/hsf/data/benchmark`，只读、不改源数据；自己 rsync 拷的 142 GB 已删，`/data2` 占用由 143 GB 降到 1.3 GB。
+- `paths_catalog.py` 的 `DATA_DIR = "/data2/yjr/STAR_SGG/"` 不用改（软链透明）；经软链可读 1,273 张图、h5 存在、`os.access(W_OK)` = False。
+- 仍未做：apex 仍是桩（真库只在训练时要用）；未另装 `mmcv==1.6.0`（改为把 mmrotate 的版本上限调到 1.8.0）。
+
+---
+
+## 八、教训（2026-12-22）
+
+老师看完周报说：已有的数据集不用拷贝，太占地方；可以改代码路径直接读别人的数据，或者用 `ln -s` 软链接到自己路径下，只是不能改（也不需要改）数据。
+
+下次用新数据集之前先做两步：
+
+1. `ls /data` / `du -sh` 看组里是否已有 → **已有就 `ln -s /data/<他人>/<数据集> <自己路径>`**，不要再 rsync 一遍；
+2. 软链天然只读（别人目录权限 r-x，实测 `os.access(W_OK)` = False），不会改到别人的数据。
